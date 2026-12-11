@@ -1,0 +1,11 @@
+﻿# anonymous access verification (no credentials)
+# command: curl -sS -L <url> -o <file> -w 'HTTP=%{http_code} BYTES=%{size_download}'
+raw README: HTTP=200 BYTES=8561 EXIT_CODE=0
+codeload tar.gz: HTTP=200 BYTES=27427 EXIT_CODE=0
+api repo: HTTP=200 BYTES=6528 EXIT_CODE=0
+readme_cn_markers=7
+repo_full_name=liaoyuqing/clawhunt-3091-site-lead-sync private=False default_branch=main
+archive_extract_exit=0
+archive_sensitive_hits=0
+archive_demo_cn_marker=2
+EXIT_CODE=0
