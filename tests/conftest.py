@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import asyncio
 import os
+import secrets
 import sys
 import uuid
 from datetime import datetime, timedelta, timezone
@@ -137,11 +138,16 @@ def clock() -> FakeClock:
 
 
 @pytest.fixture
-def settings() -> Settings:
+def admin_token() -> str:
+    return secrets.token_urlsafe(24)
+
+
+@pytest.fixture
+def settings(admin_token: str) -> Settings:
     return Settings(
         database_url="postgresql+psycopg://",
         lead_pool_url="http://lead-pool.test",
-        site_admin_token="test-employee-token",
+        site_admin_token=admin_token,
     )
 
 
@@ -172,12 +178,12 @@ async def admin_app(settings, lead_client, clock, engine, session_factory):
 
 
 @pytest_asyncio.fixture
-async def admin_client(admin_app):
+async def admin_client(admin_app, settings):
     transport = httpx.ASGITransport(app=admin_app)
     async with httpx.AsyncClient(
         base_url="http://site-admin.test",
         transport=transport,
-        headers={"Authorization": "Bearer test-employee-token"},
+        headers={"Authorization": "Bearer " + settings.site_admin_token},
     ) as client:
         yield client
 

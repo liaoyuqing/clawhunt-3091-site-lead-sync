@@ -4,7 +4,7 @@
 ## environment
 {
   "server_version": "16.16 (Debian 16.16-1.pgdg13+1)",
-  "schema": "ch3091_demo_a950a518ad",
+  "schema": "ch3091_demo_7b7bbfda0a",
   "retry_delays_seconds": [
     60,
     300,
@@ -80,7 +80,7 @@
     503
   ],
   "dead_letter": {
-    "id": "20f08ea5-1c90-4ad1-bc6d-405dd552221d",
+    "id": "f9d80a35-25d7-48dd-9d04-ddce416b25fe",
     "ref_no": "APP-2026-0002",
     "payload_hash": "e3a0c515071a317fbc6ea369f49b8524524842179a726cd35ab7fd1a9b773725",
     "last_error": "lead pool HTTP 503",
@@ -94,7 +94,7 @@
 {
   "retry_status_code": 200,
   "retry_response": {
-    "failure_id": "20f08ea5-1c90-4ad1-bc6d-405dd552221d",
+    "failure_id": "f9d80a35-25d7-48dd-9d04-ddce416b25fe",
     "ref_no": "APP-2026-0002",
     "lead_id": "lead_000001",
     "status": "synced_to_lead",
@@ -156,20 +156,20 @@
     "followup_note"
   ],
   "sensitive_fields": [
-    "remote_ip",
-    "image_captcha",
-    "captcha_code",
-    "ip_address",
-    "sms_verification_code",
-    "sms_captcha",
-    "captcha",
-    "sms_code",
-    "graphic_captcha",
-    "client_ip",
-    "otp",
-    "ip",
     "otp_code",
-    "verification_code"
+    "captcha_code",
+    "sms_verification_code",
+    "ip",
+    "otp",
+    "captcha",
+    "client_ip",
+    "ip_address",
+    "image_captcha",
+    "sms_code",
+    "sms_captcha",
+    "verification_code",
+    "remote_ip",
+    "graphic_captcha"
   ],
   "body_is_allow_list_subset": true
 }

@@ -17,6 +17,7 @@ from __future__ import annotations
 import asyncio
 import json
 import os
+import secrets
 import sys
 import uuid
 from datetime import datetime, timedelta, timezone
@@ -132,10 +133,11 @@ async def main() -> int:
     engine = create_async_engine(dsn)
     session_factory = async_sessionmaker(engine, expire_on_commit=False)
     clock = FakeClock(datetime(2026, 12, 11, 2, 0, tzinfo=timezone.utc))
+    admin_token = secrets.token_urlsafe(24)
     settings = Settings(
         database_url=dsn,
         lead_pool_url="http://lead-pool.test",
-        site_admin_token="demo-employee-token",
+        site_admin_token=admin_token,
     )
     transport = httpx.ASGITransport(app=mock_app)
     lead_client = LeadPoolClient("http://lead-pool.test", transport=transport)
@@ -227,7 +229,7 @@ async def main() -> int:
         async with httpx.AsyncClient(
             base_url="http://site-admin.test",
             transport=admin_transport,
-            headers={"Authorization": "Bearer demo-employee-token"},
+            headers={"Authorization": "Bearer " + admin_token},
         ) as admin:
             retry = await admin.post(f"/api/site-admin/lead-sync/{dead.id}/retry")
             failures = await admin.get("/api/site-admin/lead-sync/failures")

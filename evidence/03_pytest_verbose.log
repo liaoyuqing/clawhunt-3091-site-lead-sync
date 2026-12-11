@@ -1,4 +1,5 @@
-﻿# command: python -m pytest -v --no-header -p no:cacheprovider
+# command: python -m pytest -v --no-header -p no:cacheprovider
+
 ============================= test session starts =============================
 collected 18 items
 
@@ -13,6 +14,9 @@ tests\test_environment.py .                                              [ 61%]
 tests\test_mapping.py .....                                              [ 88%]
 tests\test_schema.py ..                                                  [100%]
 
-============================= 18 passed in 2.88s ==============================
+============================= 18 passed in 2.30s ==============================
+
+
+## stderr
 
 EXIT_CODE=0
