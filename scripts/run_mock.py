@@ -3,9 +3,9 @@
 Usage:
     python scripts/run_mock.py
 
-Environment:
-    MOCK_LEAD_POOL_HOST  bind host, default localhost
-    MOCK_LEAD_POOL_PORT  bind port, default 8001
+Optional environment:
+    MOCK_LEAD_POOL_HOST  bind host (default: uvicorn's loopback default)
+    MOCK_LEAD_POOL_PORT  bind port (default 8001)
 """
 
 from __future__ import annotations
@@ -16,9 +16,12 @@ import uvicorn
 
 
 def main() -> None:
-    host = os.environ.get("MOCK_LEAD_POOL_HOST", "localhost")
     port = int(os.environ.get("MOCK_LEAD_POOL_PORT", "8001"))
-    uvicorn.run("mock_lead_pool.app:app", host=host, port=port, log_level="info")
+    kwargs: dict[str, object] = {"port": port}
+    host = os.environ.get("MOCK_LEAD_POOL_HOST", "").strip()
+    if host:
+        kwargs["host"] = host
+    uvicorn.run("mock_lead_pool.app:app", log_level="info", **kwargs)
 
 
 if __name__ == "__main__":

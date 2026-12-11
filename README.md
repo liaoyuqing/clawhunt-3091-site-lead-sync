@@ -57,7 +57,7 @@ scripts/demo_ac.py  AC1-AC5 端到端演示脚本
    python scripts/run_mock.py
    ```
 
-   等价写法：`uvicorn mock_lead_pool.app:app --host localhost --port 8001`。随后把 `LEAD_POOL_URL` 设为 `http://localhost:8001`，无需任何外部服务。
+   等价写法：`uvicorn mock_lead_pool.app:app --port 8001`。随后把 `LEAD_POOL_URL` 指向该 mock 的监听地址（端口 8001）；无需任何外部服务，监听地址可用 `MOCK_LEAD_POOL_HOST` 指定。
 
    mock 控制接口：`POST /_mock/fail-next?count=4` 让接下来 4 次 intake 返回 503；`POST /_mock/reset` 清空；`GET /_mock/requests` 查看捕获到的原始请求体。
 
