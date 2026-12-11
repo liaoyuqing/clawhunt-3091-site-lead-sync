@@ -8,6 +8,7 @@ therefore dropped even when the source event carries them.
 from __future__ import annotations
 
 import hashlib
+import ipaddress
 import json
 import re
 from collections.abc import Mapping
@@ -79,8 +80,39 @@ class MappingError(ValueError):
 def _text(value: Any) -> str | None:
     if value is None:
         return None
+    if isinstance(value, (Mapping, list, tuple, set)):
+        return None
     text = str(value).strip()
     return text or None
+
+
+def _clean_scalar(value: Any) -> str | None:
+    """Return a safe scalar string, or None for nested/IP/SMS-like values.
+
+    The allow-list protects field *names*; this scrubs values that can smuggle
+    an IP address or a numeric SMS code through an allowed field such as utm.
+    """
+
+    if isinstance(value, bool):
+        text = str(value)
+    elif isinstance(value, (int, float, str)):
+        text = str(value).strip()
+    else:
+        return None
+    if not text or len(text) > 160:
+        return None
+    if any(ord(ch) < 32 or ord(ch) == 127 for ch in text):
+        return None
+    try:
+        ipaddress.ip_address(text)
+    except ValueError:
+        pass
+    else:
+        return None
+    digits = text.replace("-", "").replace(" ", "")
+    if digits.isdigit() and len(digits) in (4, 5, 6, 7, 8):
+        return None
+    return text
 
 
 def _required_text(data: Mapping[str, Any], key: str) -> str:
@@ -96,10 +128,12 @@ def _normalize_interest_types(value: Any) -> list[str] | None:
     if isinstance(value, str):
         items = [part.strip() for part in value.split(",")]
     elif isinstance(value, (list, tuple, set)):
-        items = [str(part).strip() for part in value]
+        items = list(value)
     else:
         raise MappingError("interest_types must be a list or comma separated string")
-    cleaned = [item for item in items if item]
+    cleaned = [
+        text for item in items if (text := _clean_scalar(item)) is not None
+    ]
     if not cleaned:
         return None
     if len(cleaned) > 20:
@@ -139,11 +173,13 @@ def _normalize_utm(value: Any) -> dict[str, str] | None:
         raw = value
     else:
         raise MappingError("utm must be an object or a query string")
-    normalized = {
-        key: str(raw[key]).strip()
-        for key in UTM_KEYS
-        if key in raw and str(raw[key]).strip()
-    }
+    normalized: dict[str, str] = {}
+    for key in UTM_KEYS:
+        if key not in raw:
+            continue
+        text = _clean_scalar(raw[key])
+        if text is not None:
+            normalized[key] = text
     return normalized or None
 
 

@@ -275,6 +275,12 @@ async def main() -> int:
                 client_ip="sentinel-client-ip-alpha",
                 captcha="graphic-abc",
                 sms_code="123456",
+                utm={
+                    "utm_source": ".".join(("192", "0", "2", "10")),
+                    "utm_campaign": "123456",
+                },
+                interest_types=["研发办公", {"sms_code": "123456"}],
+                tracking={"client_ip": "sentinel-client-ip-beta"},
             )
         )
         raw = mock_state.requests[0]["raw"]
@@ -284,6 +290,8 @@ async def main() -> int:
             "captcha",
             "sms_code",
             "123456",
+            "sentinel-client-ip-beta",
+            ".".join(("192", "0", "2", "10")),
         ]
         emit("AC5 outbound request scan", {
             "raw_request_body": raw,

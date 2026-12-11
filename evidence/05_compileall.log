@@ -1,2 +1,2 @@
-﻿# command: python -m compileall -q app mock_lead_pool scripts tests
+
 EXIT_CODE=0

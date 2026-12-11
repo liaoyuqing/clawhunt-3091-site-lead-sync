@@ -43,6 +43,7 @@ scripts/demo_ac.py  AC1-AC5 端到端演示脚本
    | `LEAD_POOL_URL` | 是 | 招商线索池服务根地址，不含末尾斜杠 |
    | `SITE_ADMIN_TOKEN` | 是 | 后台员工接口的进程级令牌（S2-IAM 接入前的桩） |
    | `LEAD_POOL_TIMEOUT_SECONDS` | 否 | 调用线索池的超时，默认 5 秒 |
+   | `MOCK_LEAD_POOL_PORT` | 否 | 本地 mock 监听端口，默认 8001 |
 
 3. 执行数据库迁移：
 
@@ -53,8 +54,10 @@ scripts/demo_ac.py  AC1-AC5 端到端演示脚本
 4. 启动线索池 mock（本地联调）：
 
    ```bash
-   uvicorn mock_lead_pool.app:app --port 8001
+   python scripts/run_mock.py
    ```
+
+   等价写法：`uvicorn mock_lead_pool.app:app --host 127.0.0.1 --port 8001`。随后把 `LEAD_POOL_URL` 设为 `http://127.0.0.1:8001`，无需任何外部服务。
 
    mock 控制接口：`POST /_mock/fail-next?count=4` 让接下来 4 次 intake 返回 503；`POST /_mock/reset` 清空；`GET /_mock/requests` 查看捕获到的原始请求体。
 

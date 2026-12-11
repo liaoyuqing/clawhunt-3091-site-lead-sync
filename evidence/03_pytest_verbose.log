@@ -1,22 +1,17 @@
-# command: python -m pytest -v --no-header -p no:cacheprovider
-
 ============================= test session starts =============================
-collected 18 items
+collected 19 items
 
 tests\test_ac1_sync_success.py .                                         [  5%]
-tests\test_ac2_retry_deadletter.py .                                     [ 11%]
-tests\test_ac3_admin_retry.py .                                          [ 16%]
-tests\test_ac4_idempotency.py ..                                         [ 27%]
-tests\test_ac5_privacy.py ..                                             [ 38%]
-tests\test_admin_failures.py ..                                          [ 50%]
-tests\test_duplicate_response.py .                                       [ 55%]
-tests\test_environment.py .                                              [ 61%]
-tests\test_mapping.py .....                                              [ 88%]
+tests\test_ac2_retry_deadletter.py .                                     [ 10%]
+tests\test_ac3_admin_retry.py .                                          [ 15%]
+tests\test_ac4_idempotency.py ..                                         [ 26%]
+tests\test_ac5_privacy.py ...                                            [ 42%]
+tests\test_admin_failures.py ..                                          [ 52%]
+tests\test_duplicate_response.py .                                       [ 57%]
+tests\test_environment.py .                                              [ 63%]
+tests\test_mapping.py .....                                              [ 89%]
 tests\test_schema.py ..                                                  [100%]
 
-============================= 18 passed in 2.30s ==============================
-
-
-## stderr
+============================= 19 passed in 1.74s ==============================
 
 EXIT_CODE=0
