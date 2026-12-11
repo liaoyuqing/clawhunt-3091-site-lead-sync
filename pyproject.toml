@@ -1,0 +1,17 @@
+[project]
+name = "site-lead-sync"
+version = "1.0.0"
+description = "Membership application and visit booking events to site lead pool sync worker"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = [
+  "ignore::DeprecationWarning",
+]
+
+[tool.ruff]
+line-length = 100

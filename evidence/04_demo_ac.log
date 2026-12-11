@@ -1,0 +1,183 @@
+# command: python scripts/demo_ac.py
+
+
+## environment
+{
+  "server_version": "16.16 (Debian 16.16-1.pgdg13+1)",
+  "schema": "ch3091_demo_a950a518ad",
+  "retry_delays_seconds": [
+    60,
+    300,
+    1800
+  ],
+  "max_attempts": 4
+}
+
+## AC1 sync success
+{
+  "request_body": {
+    "utm": {
+      "utm_medium": "cpc",
+      "utm_source": "baidu"
+    },
+    "mobile": "13800000001",
+    "ref_no": "APP-2026-0001",
+    "source": "website_join",
+    "company_name": "星河智造（虚构）",
+    "contact_name": "林舟",
+    "industry_code": "C35",
+    "attachment_ref": "att_0001",
+    "expected_seats": 36,
+    "interest_types": [
+      "研发办公",
+      "共享会议室"
+    ],
+    "expected_move_in_month": "2027-03"
+  },
+  "idempotency_key": "APP-2026-0001",
+  "response_status": 201,
+  "response": {
+    "lead_id": "lead_000001",
+    "is_duplicate": false
+  },
+  "db_status": "synced_to_lead",
+  "db_lead_id": "lead_000001",
+  "attempt_count": 1
+}
+
+## AC2 four failures to dead letter
+{
+  "timeline": [
+    {
+      "attempt": 1,
+      "status": "sync_failed",
+      "next_retry_in_seconds": 60
+    },
+    {
+      "processed": 1,
+      "attempt": 2,
+      "status": "sync_failed",
+      "next_retry_in_seconds": 300
+    },
+    {
+      "processed": 1,
+      "attempt": 3,
+      "status": "sync_failed",
+      "next_retry_in_seconds": 1800
+    },
+    {
+      "processed": 1,
+      "attempt": 4,
+      "status": "sync_failed",
+      "next_retry_in_seconds": null
+    }
+  ],
+  "mock_request_count": 4,
+  "mock_status_codes": [
+    503,
+    503,
+    503,
+    503
+  ],
+  "dead_letter": {
+    "id": "20f08ea5-1c90-4ad1-bc6d-405dd552221d",
+    "ref_no": "APP-2026-0002",
+    "payload_hash": "e3a0c515071a317fbc6ea369f49b8524524842179a726cd35ab7fd1a9b773725",
+    "last_error": "lead pool HTTP 503",
+    "retry_count": 4,
+    "last_tried_at": "2026-12-11T02:36:00+00:00",
+    "status": "open"
+  }
+}
+
+## AC3 staff retry after recovery
+{
+  "retry_status_code": 200,
+  "retry_response": {
+    "failure_id": "20f08ea5-1c90-4ad1-bc6d-405dd552221d",
+    "ref_no": "APP-2026-0002",
+    "lead_id": "lead_000001",
+    "status": "synced_to_lead",
+    "resolved_at": "2026-12-11T02:36:00Z"
+  },
+  "db_status": "synced_to_lead",
+  "db_lead_id": "lead_000001",
+  "dead_status": "resolved",
+  "dead_resolved_at": "2026-12-11T02:36:00+00:00",
+  "open_failures_after_retry": 0
+}
+
+## AC4 duplicate consumption
+{
+  "first_lead_id": "lead_000001",
+  "second_lead_id": "lead_000001",
+  "second_attempt_count": 1,
+  "mock_intake_requests": 1,
+  "site_lead_sync_rows": 1
+}
+
+## AC5 outbound request scan
+{
+  "raw_request_body": "{\"source\":\"website_join\",\"company_name\":\"星河智造（虚构）\",\"contact_name\":\"林舟\",\"mobile\":\"13800000001\",\"ref_no\":\"APP-2026-0005\",\"industry_code\":\"C35\",\"attachment_ref\":\"att_0001\",\"expected_move_in_month\":\"2027-03\",\"interest_types\":[\"研发办公\",\"共享会议室\"],\"expected_seats\":36,\"utm\":{\"utm_source\":\"baidu\",\"utm_medium\":\"cpc\"},\"followup_note\":\"官网再次提交\"}",
+  "forbidden_markers": [
+    "client_ip",
+    "sentinel-client-ip-alpha",
+    "captcha",
+    "sms_code",
+    "123456"
+  ],
+  "markers_found": [],
+  "body_keys": [
+    "source",
+    "company_name",
+    "contact_name",
+    "mobile",
+    "ref_no",
+    "industry_code",
+    "attachment_ref",
+    "expected_move_in_month",
+    "interest_types",
+    "expected_seats",
+    "utm",
+    "followup_note"
+  ],
+  "allow_list": [
+    "source",
+    "company_name",
+    "industry_code",
+    "contact_name",
+    "mobile",
+    "interest_types",
+    "expected_seats",
+    "expected_move_in_month",
+    "utm",
+    "ref_no",
+    "attachment_ref",
+    "followup_note"
+  ],
+  "sensitive_fields": [
+    "remote_ip",
+    "image_captcha",
+    "captcha_code",
+    "ip_address",
+    "sms_verification_code",
+    "sms_captcha",
+    "captcha",
+    "sms_code",
+    "graphic_captcha",
+    "client_ip",
+    "otp",
+    "ip",
+    "otp_code",
+    "verification_code"
+  ],
+  "body_is_allow_list_subset": true
+}
+
+
+## stderr
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_site_lead_sync, Create site_lead_sync and site_lead_sync_dead.
+
+EXIT_CODE=0

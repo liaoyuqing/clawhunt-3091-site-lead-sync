@@ -1,0 +1,6 @@
+﻿# alembic upgrade head
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_site_lead_sync, Create site_lead_sync and site_lead_sync_dead.
+ALEMBIC_VERSION=0001_site_lead_sync
+EXIT_CODE=0
